@@ -40,7 +40,7 @@ const OutfitGenerator = () => {
         // Check for rate limit or payment errors from the response
         const errorBody = data || {};
         if (errorBody.error === "Payment required") {
-          setOutfit({ text: "⚠️ **AI credits exhausted.** Your Lovable AI usage limit has been reached. Please add more credits in your workspace settings (Settings → Workspace → Usage) to continue generating outfits." });
+          setOutfit({ text: "⚠️ **AI credits exhausted.** Your StyleSense AI usage limit has been reached. Please add more credits in your workspace settings (Settings → Workspace → Usage) to continue generating outfits." });
         } else if (errorBody.error === "Rate limit exceeded") {
           setOutfit({ text: "⚠️ **Too many requests.** Please wait a moment and try again." });
         } else {

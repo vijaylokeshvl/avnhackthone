@@ -654,7 +654,7 @@ Users upload 1-4 outfit photos and get AI-powered styling feedback including rat
 | HuggingFace DETR | Object detection | `https://api-inference.huggingface.co/models/facebook/detr-resnet-50` |
 | HuggingFace ViT | Image classification | `https://api-inference.huggingface.co/models/google/vit-base-patch16-224` |
 | HuggingFace SegFormer | Clothing segmentation | `https://api-inference.huggingface.co/models/mattmdjaga/segformer_b2_clothes` |
-| AI Gateway | Vision analysis (Gemini 3) | `https://ai.gateway.lovable.dev/v1/chat/completions` |
+| AI Gateway | Vision analysis (Gemini 3) | `https://ai.gateway.StyleSense.dev/v1/chat/completions` |
 
 ---
 

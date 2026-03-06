@@ -10,8 +10,8 @@ serve(async (req) => {
 
   try {
     const { category } = await req.json();
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const AI_GATEWAY_API_KEY = Deno.env.get("AI_GATEWAY_API_KEY");
+    if (!AI_GATEWAY_API_KEY) throw new Error("AI_GATEWAY_API_KEY is not configured");
 
     const prompt = `Generate 4 current fashion trends for the "${category}" category. For each trend provide:
 1. A catchy trend title
@@ -19,10 +19,10 @@ serve(async (req) => {
 
 Return as JSON array with objects having "title" and "description" fields. Return ONLY the JSON array, no other text.`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://ai.gateway.stylesense.dev/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${AI_GATEWAY_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -46,7 +46,7 @@ Return as JSON array with objects having "title" and "description" fields. Retur
 
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content || "[]";
-    
+
     // Parse JSON from response
     let trends: Array<{ title: string; description: string; imageUrl?: string }> = [];
     try {
@@ -61,10 +61,10 @@ Return as JSON array with objects having "title" and "description" fields. Retur
     // Generate images for each trend
     for (let i = 0; i < trends.length; i++) {
       try {
-        const imgResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        const imgResponse = await fetch("https://ai.gateway.stylesense.dev/v1/chat/completions", {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            Authorization: `Bearer ${AI_GATEWAY_API_KEY}`,
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
